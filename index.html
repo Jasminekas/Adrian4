@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 4 — Exercise Pack</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1f17;
+    --paper: #f5faf7;
+    --accent: #1a5c3a;
+    --accent2: #0d3d26;
+    --accent-light: #e4f4eb;
+    --accent-mid: #a8d5b5;
+    --warm: #b8860b;
+    --warm-light: #fdf3e7;
+    --muted: #5a7464;
+    --border: #d0e4d8;
+    --card: #ffffff;
+    --green: #2e7d32;
+    --green-bg: #e8f5e9;
+    --red: #c62828;
+    --red-bg: #fdecea;
+    --blue: #1a5c8a;
+    --blue-bg: #e3f0fb;
+    --purple: #6b3fa0;
+    --purple-bg: #f0e8fa;
+    --shadow: 0 1px 4px rgba(26,92,58,0.06), 0 4px 20px rgba(26,92,58,0.04);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Outfit', sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; }
+  .container { max-width: 780px; margin: 0 auto; padding: 36px 24px 80px; }
+
+  header { text-align: center; margin-bottom: 32px; padding-bottom: 22px; border-bottom: 2px solid var(--accent); }
+  header h1 { font-family: 'Spectral', serif; font-size: 1.85rem; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  header p { color: var(--muted); font-size: 0.87rem; font-weight: 300; }
+
+  .tabs { display: flex; gap: 2px; background: var(--accent-light); border-radius: 8px; padding: 4px; margin-bottom: 26px; overflow-x: auto; }
+  .tab { flex: 1; padding: 8px 10px; font-family: 'Outfit', sans-serif; font-size: 0.81rem; font-weight: 500; color: var(--muted); cursor: pointer; border: none; background: transparent; border-radius: 6px; transition: all 0.15s; white-space: nowrap; }
+  .tab:hover { color: var(--accent); }
+  .tab.active { background: var(--card); color: var(--accent); box-shadow: 0 1px 3px rgba(26,92,58,0.14); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card { background: var(--card); border-radius: 10px; box-shadow: var(--shadow); padding: 24px 28px; margin-bottom: 20px; border-top: 3px solid var(--accent); }
+  .card h2 { font-family: 'Spectral', serif; font-size: 1.2rem; font-weight: 500; color: var(--accent); margin-bottom: 4px; }
+  .card .sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; font-weight: 300; line-height: 1.5; }
+  .qnum { font-size: 0.69rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin-bottom: 4px; }
+
+  /* anchor clause */
+  .clause-box { background: var(--accent-light); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 18px 20px; margin-bottom: 16px; font-family: 'Spectral', serif; font-size: 1rem; line-height: 1.8; color: #1a2e22; }
+  .clause-label { font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 10px; }
+  .highlight { background: #fff3c4; border-radius: 2px; padding: 1px 3px; cursor: pointer; transition: background 0.15s; }
+  .highlight:hover { background: #ffe87a; }
+  .highlight.active { background: #ffd700; }
+  .gloss-box { display: none; margin-top: 10px; padding: 12px 16px; background: var(--warm-light); border-radius: 6px; border-left: 3px solid var(--warm); font-size: 0.88rem; line-height: 1.6; }
+  .gloss-box.show { display: block; }
+
+  /* hedging scale */
+  .hedge-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .hedge-row:last-child { border-bottom: none; }
+  .hedge-sent { font-family: 'Spectral', serif; font-size: 1rem; flex: 1; min-width: 200px; }
+  .cert-options { display: flex; gap: 6px; flex-shrink: 0; }
+  .cert-btn { padding: 5px 11px; border: 1.5px solid var(--border); border-radius: 14px; font-size: 0.8rem; cursor: pointer; transition: all 0.15s; background: var(--card); color: var(--muted); font-family: 'Outfit', sans-serif; }
+  .cert-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .cert-btn.sel { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* vocabulary upgrade */
+  .vague { color: var(--red); font-style: italic; text-decoration: underline var(--red) dotted; text-underline-offset: 3px; cursor: help; }
+  .up-sent { font-family: 'Spectral', serif; font-size: 1.02rem; line-height: 1.7; margin-bottom: 8px; }
+  textarea.up-input { width: 100%; min-height: 52px; border: 1.5px solid var(--border); border-radius: 6px; padding: 8px 12px; font-family: 'Outfit', sans-serif; font-size: 0.9rem; resize: vertical; transition: border-color 0.15s; }
+  textarea.up-input:focus { outline: none; border-color: var(--accent); }
+  .ec-item { padding: 13px 0; border-bottom: 1px solid var(--border); }
+  .ec-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+  /* gap fill */
+  .gap-sent { font-family: 'Spectral', serif; font-size: 1.02rem; line-height: 1.8; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
+  .gap { border: none; border-bottom: 2px solid var(--border); font-family: 'Spectral', serif; font-size: 1.02rem; padding: 2px 6px; width: 180px; text-align: center; background: transparent; transition: border-color 0.15s; color: var(--ink); }
+  .gap:focus { outline: none; border-color: var(--accent); }
+  .gap.ok { border-color: var(--green); color: var(--green); }
+  .gap.bad { border-color: var(--red); color: var(--red); }
+  .word-bank { display: flex; flex-wrap: wrap; gap: 7px; padding: 11px 14px; background: #f0f7f3; border-radius: 6px; margin-bottom: 16px; }
+  .wchip { padding: 4px 13px; background: var(--card); border: 1px solid var(--border); border-radius: 13px; font-size: 0.86rem; cursor: default; }
+  .wchip.used { opacity: 0.35; text-decoration: line-through; }
+
+  /* paraphrasing */
+  .extract-box { background: var(--blue-bg); border-left: 3px solid var(--blue); padding: 12px 16px; border-radius: 0 6px 6px 0; font-family: 'Spectral', serif; font-size: 0.97rem; margin-bottom: 10px; line-height: 1.7; font-style: italic; }
+  .paraphrase-row { margin-bottom: 10px; }
+  .paraphrase-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+
+  /* error correction */
+  .ec-sent { font-family: 'Spectral', serif; font-size: 1.02rem; line-height: 1.6; margin-bottom: 8px; }
+  .err { text-decoration: underline wavy var(--red) 1.5px; text-underline-offset: 3px; }
+  .ec-input { width: 100%; border: 1.5px solid var(--border); border-radius: 6px; padding: 8px 12px; font-family: 'Outfit', sans-serif; font-size: 0.9rem; transition: border-color 0.15s; }
+  .ec-input:focus { outline: none; border-color: var(--accent); }
+  .ec-input.ok { border-color: var(--green); background: var(--green-bg); }
+  .ec-input.bad { border-color: var(--red); background: var(--red-bg); }
+  .ec-fb { font-size: 0.83rem; margin-top: 5px; padding: 5px 9px; border-radius: 4px; display: none; }
+  .ec-fb.show { display: block; }
+  .ec-fb.ok { color: var(--green); background: var(--green-bg); }
+  .ec-fb.bad { color: var(--red); background: var(--red-bg); }
+
+  /* reveal */
+  .reveal-box { display: none; margin-top: 10px; padding: 12px 14px; background: var(--green-bg); border-radius: 6px; font-size: 0.87rem; color: var(--green); line-height: 1.65; }
+  .reveal-box.show { display: block; }
+
+  /* miro */
+  .miro-frame { background: var(--card); border: 1.5px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 14px; }
+  .miro-frame h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .miro-frame li { font-size: 0.87rem; color: #444; margin-bottom: 5px; line-height: 1.5; }
+  .miro-frame ul { padding-left: 18px; }
+  .sticky { display: inline-block; padding: 4px 11px; border-radius: 3px; font-size: 0.79rem; margin: 3px; box-shadow: 1px 2px 4px rgba(0,0,0,0.09); }
+
+  /* buttons */
+  .btn { padding: 9px 22px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); border-radius: 6px; font-family: 'Outfit', sans-serif; font-size: 0.87rem; font-weight: 500; cursor: pointer; transition: all 0.15s; margin-top: 14px; margin-right: 8px; }
+  .btn:hover { background: var(--accent); color: #fff; }
+  .toggle-btn { padding: 7px 16px; background: transparent; border: 1.5px solid var(--warm); color: var(--warm); border-radius: 6px; font-family: 'Outfit', sans-serif; font-size: 0.84rem; font-weight: 500; cursor: pointer; transition: all 0.15s; margin-top: 10px; }
+  .toggle-btn:hover { background: var(--warm); color: #fff; }
+  .score-bar { display: none; margin-top: 12px; padding: 10px 16px; background: var(--accent-light); border-radius: 7px; text-align: center; font-size: 0.9rem; }
+  .score-bar span { font-family: 'Spectral', serif; font-size: 1.3rem; color: var(--accent); font-weight: 600; }
+
+  @media (max-width: 600px) {
+    .card { padding: 18px 16px; }
+    .tab { font-size: 0.74rem; padding: 7px 7px; }
+    .cert-options { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>Lesson 4 — Exercise Pack</h1>
+    <p>Reading Between the Lines &middot; Nuance, Hedging & Precision &middot; B2 Speaking & Fluency</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" onclick="show('clause', this)">Clause</button>
+    <button class="tab" onclick="show('hedging', this)">Hedging</button>
+    <button class="tab" onclick="show('precision', this)">Precision vocab</button>
+    <button class="tab" onclick="show('paraphrase', this)">Paraphrasing</button>
+    <button class="tab" onclick="show('errors', this)">Error correction</button>
+    <button class="tab" onclick="show('homework', this)">Homework</button>
+    <button class="tab" onclick="show('miro', this)">Miro guide</button>
+  </div>
+
+  <!-- ══ CLAUSE ══ -->
+  <div class="panel active" id="panel-clause">
+    <div class="card">
+      <h2>Anchor text — Clause 14.3</h2>
+      <p class="sub">Read the clause carefully. Click any highlighted term to see a plain-English gloss. Then answer the discussion questions below.</p>
+
+      <div class="clause-box">
+        <div class="clause-label">Clause 14.3 — Limitation of Liability</div>
+        <span class="highlight" onclick="gloss('notwithstanding')">Notwithstanding</span> any other provision of this Agreement, <span class="highlight" onclick="gloss('neither-liable')">neither party shall be liable</span> to the other for any <span class="highlight" onclick="gloss('indirect')">indirect, incidental, special, or consequential loss or damage</span> arising out of or in connection with this Agreement, whether based on <span class="highlight" onclick="gloss('tort')">breach of contract, tort (including negligence), or any other legal theory</span>, even if such party has been <span class="highlight" onclick="gloss('advised')">advised of the possibility of such damages</span>. The <span class="highlight" onclick="gloss('aggregate')">aggregate liability</span> of either party under this Agreement shall not exceed the <span class="highlight" onclick="gloss('preceding')">total fees paid or payable by the Client in the twelve (12) months immediately preceding the event giving rise to such liability</span>.
+      </div>
+
+      <div id="gloss-box" class="gloss-box"></div>
+    </div>
+
+    <div class="card">
+      <h2>Clause discussion questions</h2>
+      <p class="sub">Answer each question in 2–4 sentences. Speak naturally — imagine you're explaining to a colleague.</p>
+      <div id="clause-questions"></div>
+    </div>
+
+    <div class="card">
+      <h2>Spot the ambiguity</h2>
+      <p class="sub">Identify at least one aspect of this clause that is genuinely open to interpretation. Explain your thinking using hedging language.</p>
+      <textarea class="up-input" style="min-height:80px;" placeholder="e.g. It is not entirely clear whether 'consequential loss' would cover..."></textarea>
+      <div class="reveal-box" id="ambig-reveal">
+        <strong>Possible answers:</strong><br>
+        • The terms "indirect, incidental, special" are not defined — it's not entirely clear whether reputational damage or loss of opportunity fall within them.<br>
+        • "Arising out of or in connection with" is broad — this raises the question of whether pre-contractual misrepresentation is covered.<br>
+        • It is possible that a court would find the clause unenforceable in a consumer context, even though it appears valid between commercial parties.<br>
+        • The 12-month cap could be interpreted differently depending on whether "fees payable" includes invoiced-but-unpaid amounts.
+      </div>
+      <button class="btn" onclick="document.getElementById('ambig-reveal').classList.add('show')">Show possible answers</button>
+    </div>
+  </div>
+
+  <!-- ══ HEDGING ══ -->
+  <div class="panel" id="panel-hedging">
+    <div class="card">
+      <h2>Hedging gap fill</h2>
+      <p class="sub">Complete each sentence with the correct hedging expression from the word bank.</p>
+
+      <div class="word-bank">
+        <span class="wchip">It is clear that</span>
+        <span class="wchip">It would appear that</span>
+        <span class="wchip">It is possible that</span>
+        <span class="wchip">It is not entirely clear whether</span>
+        <span class="wchip">This raises the question of</span>
+        <span class="wchip">It has been argued that</span>
+        <span class="wchip">This suggests that</span>
+        <span class="wchip">One could argue that</span>
+      </div>
+
+      <div class="gap-sent"><input class="gap" id="hg1" data-answer="it is clear that" placeholder="___________" oninput="checkGap(this)"><span> the clause excludes liability for consequential losses — this is stated explicitly.</span></div>
+      <div class="gap-sent"><input class="gap" id="hg2" data-answer="it would appear that" placeholder="___________" oninput="checkGap(this)"><span> the cap of twelve months' fees was designed to protect the service provider from disproportionate claims.</span></div>
+      <div class="gap-sent"><input class="gap" id="hg3" data-answer="it is not entirely clear whether" placeholder="___________" oninput="checkGap(this)"><span> lost profits would fall within the definition of "consequential loss" as drafted.</span></div>
+      <div class="gap-sent"><input class="gap" id="hg4" data-answer="this raises the question of" placeholder="___________" oninput="checkGap(this)"><span> whether the clause would survive scrutiny in a consumer context.</span></div>
+      <div class="gap-sent"><input class="gap" id="hg5" data-answer="it is possible that" placeholder="___________" oninput="checkGap(this)"><span> a court might interpret "arising in connection with" more broadly than the drafting party intended.</span></div>
+      <div class="gap-sent"><input class="gap" id="hg6" data-answer="it has been argued that" placeholder="___________" oninput="checkGap(this)"><span> blanket limitation clauses of this type are fundamentally unfair to the weaker party.</span></div>
+      <div class="gap-sent"><input class="gap" id="hg7" data-answer="this suggests that" placeholder="___________" oninput="checkGap(this)"><span> both parties accepted the risk allocation at the time of contracting.</span></div>
+      <div class="gap-sent"><input class="gap" id="hg8" data-answer="one could argue that" placeholder="___________" oninput="checkGap(this)"><span> the twelve-month cap is disproportionately low for long-term contracts.</span></div>
+
+      <button class="btn" onclick="checkAllGaps()">Check answers</button>
+      <button class="btn" onclick="revealGaps()">Show answers</button>
+      <div class="score-bar" id="hg-score"></div>
+    </div>
+
+    <div class="card">
+      <h2>Certainty calibration</h2>
+      <p class="sub">For each sentence, choose the certainty level it expresses: <strong>High</strong>, <strong>Probable</strong>, <strong>Possible</strong>, or <strong>Uncertain</strong>.</p>
+      <div id="cert-list"></div>
+      <button class="btn" onclick="checkCert()">Check answers</button>
+      <div class="score-bar" id="cert-score"></div>
+    </div>
+
+    <div class="card">
+      <h2>Use it yourself</h2>
+      <p class="sub">Complete each sentence starter with a genuine observation about Clause 14.3 or your own legal work. There's no single correct answer.</p>
+      <div id="hedge-use"></div>
+      <button class="btn" onclick="showHedgeExamples()">Show sample completions</button>
+    </div>
+  </div>
+
+  <!-- ══ PRECISION VOCAB ══ -->
+  <div class="panel" id="panel-precision">
+    <div class="card">
+      <h2>Vocabulary upgrade</h2>
+      <p class="sub">Rewrite each sentence replacing the underlined vague word with a more precise alternative. More than one answer may be correct — choose the one that fits best.</p>
+      <div id="upgrade-list"></div>
+      <button class="btn" onclick="showUpgrades()">Show suggested rewrites</button>
+    </div>
+
+    <div class="card">
+      <h2>Precision gap fill — choose the right word</h2>
+      <p class="sub">Both options are grammatically correct. Choose the more precise one for the legal context.</p>
+      <div id="prec-gap-list"></div>
+      <button class="btn" onclick="checkPrecGaps()">Check answers</button>
+      <div class="score-bar" id="prec-score"></div>
+    </div>
+  </div>
+
+  <!-- ══ PARAPHRASING ══ -->
+  <div class="panel" id="panel-paraphrase">
+    <div class="card">
+      <h2>Paraphrasing challenge</h2>
+      <p class="sub">For each extract from Clause 14.3, write two paraphrases: one for a colleague (formal, no jargon), one for a client (plain English). Speak them aloud first — then write here to record your version.</p>
+      <div id="paraphrase-list"></div>
+      <button class="btn" onclick="showParaSamples()">Show model paraphrases</button>
+    </div>
+
+    <div class="card">
+      <h2>Paraphrasing strategies — quick practice</h2>
+      <p class="sub">Practise the three strategies on the sentence below. Write a different version using each approach.</p>
+
+      <div class="extract-box">"The aggregate liability of either party shall not exceed the total fees paid in the preceding twelve months."</div>
+
+      <div class="ec-item">
+        <div class="qnum">Strategy 1 — Change the structure (active ↔ passive, clause order)</div>
+        <textarea class="up-input" placeholder="e.g. restructure the sentence without changing the meaning..."></textarea>
+        <div class="reveal-box" id="strat1"><strong>Sample:</strong> "Total fees paid in the prior year set the ceiling for what either party could claim from the other."</div>
+      </div>
+      <div class="ec-item">
+        <div class="qnum">Strategy 2 — Use synonyms (replace key words precisely)</div>
+        <textarea class="up-input" placeholder="e.g. replace 'aggregate liability', 'exceed', 'preceding'..."></textarea>
+        <div class="reveal-box" id="strat2"><strong>Sample:</strong> "The combined maximum responsibility of each party shall not surpass the total payments made in the twelve months prior to the triggering event."</div>
+      </div>
+      <div class="ec-item" style="border-bottom:none; padding-bottom:0;">
+        <div class="qnum">Strategy 3 — Simplify for a non-lawyer</div>
+        <textarea class="up-input" placeholder="Plain English — what would you say to a client?"></textarea>
+        <div class="reveal-box" id="strat3"><strong>Sample:</strong> "The most either side can be held responsible for is the amount paid in fees over the last year — nothing more."</div>
+      </div>
+      <button class="btn" onclick="['strat1','strat2','strat3'].forEach(id => document.getElementById(id).classList.add('show'))">Show all samples</button>
+    </div>
+  </div>
+
+  <!-- ══ ERROR CORRECTION ══ -->
+  <div class="panel" id="panel-errors">
+    <div class="card">
+      <h2>Error correction — precision & hedging language</h2>
+      <p class="sub">Each sentence contains one error related to today's language focus. Identify and correct it.</p>
+      <div id="ec-list"></div>
+      <button class="btn" onclick="checkAllEC()">Check answers</button>
+      <button class="btn" onclick="revealEC()">Show answers</button>
+      <div class="score-bar" id="ec-score"></div>
+      <div class="reveal-box" id="ec-reveal" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- ══ HOMEWORK ══ -->
+  <div class="panel" id="panel-homework">
+    <div class="card">
+      <h2>Homework — client explanation</h2>
+      <p class="sub">Write 6–8 sentences explaining Clause 14.3 in plain English, as if answering a client who has asked: <em>"What does this actually mean for me?"</em></p>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;">Requirements: use at least 3 hedging expressions (underline or bold them); avoid legal jargon; preserve the legal accuracy.</p>
+
+      <div class="clause-box" style="margin-bottom:16px; font-size:0.93rem;">
+        <div class="clause-label">Clause 14.3 — Reminder</div>
+        Notwithstanding any other provision of this Agreement, neither party shall be liable to the other for any indirect, incidental, special, or consequential loss or damage arising out of or in connection with this Agreement, whether based on breach of contract, tort (including negligence), or any other legal theory, even if such party has been advised of the possibility of such damages. The aggregate liability of either party under this Agreement shall not exceed the total fees paid or payable by the Client in the twelve (12) months immediately preceding the event giving rise to such liability.
+      </div>
+
+      <textarea class="up-input" style="min-height:180px;" placeholder="Dear [Client name],&#10;&#10;Thank you for your question about Clause 14.3..."></textarea>
+
+      <button class="toggle-btn" style="margin-top:14px;" onclick="toggleModel()">Show model answer</button>
+      <div style="display:none;" id="model-hw">
+        <div class="reveal-box show" style="margin-top:10px;">
+          This clause is designed to limit our firm's financial exposure in the event that something goes wrong under this agreement. In plain terms, it means that we are responsible only for losses that flow directly from a breach on our part — not for any wider knock-on effects, such as lost business opportunities or reputational damage. <em>It is worth noting that</em> this type of limitation is standard in commercial contracts and is generally enforceable, though <em>it is possible that</em> a court might scrutinise it more closely in certain circumstances. Furthermore, the clause sets a financial ceiling: the most you could ever recover from us is equivalent to the fees you paid in the twelve months before any problem arose. <em>It would appear, therefore, that</em> the clause protects both parties to some extent — it gives us certainty on our exposure while giving you a clear framework within which any dispute would be resolved. That said, if you have concerns about specific risks not covered by this limitation, I would strongly recommend that we discuss them before you sign.
+          <br><br><em style="color: #2e7d32;">Hedging used: "It is worth noting that" / "it is possible that" / "It would appear, therefore, that" / "That said"</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MIRO GUIDE ══ -->
+  <div class="panel" id="panel-miro">
+    <div class="card">
+      <h2>Miro board — Lesson 4 setup</h2>
+      <p class="sub">Four sections. This is the most text-heavy Miro board of the series — keep it clean and uncluttered.</p>
+
+      <div class="miro-frame">
+        <h3><span class="dot" style="background:#FFD966"></span> Section 1 — Homework review</h3>
+        <ul>
+          <li>Paste Adrian's opinion paragraph from Lesson 3.</li>
+          <li>Add 1 praise sticky and max 2 correction stickies.</li>
+          <li>Keep this section small — it's a 5-minute warm-up, not a grammar lesson.</li>
+        </ul>
+      </div>
+
+      <div class="miro-frame">
+        <h3><span class="dot" style="background:#B5EAD7"></span> Section 2 — Clause 14.3 + Phrase Wall</h3>
+        <ul>
+          <li>Paste the full clause text in a large text box — this is the anchor for the whole lesson.</li>
+          <li>Highlight key terms in yellow: <em>notwithstanding, consequential loss, aggregate liability, preceding</em>.</li>
+          <li>Build the hedging phrase wall in 5 colour-coded certainty levels beside the clause:</li>
+          <li><span class="sticky" style="background:#1a5c3a; color:white;">HIGH</span> <span class="sticky" style="background:#2e7d32; color:white;">PROBABLE</span> <span class="sticky" style="background:#a5c882;">POSSIBLE</span> <span class="sticky" style="background:#d4edda;">UNCERTAIN</span> <span class="sticky" style="background:#f5f5dc;">DISTANCING</span></li>
+          <li>Add precision vocab pairs as mini-cards below: <span class="sticky" style="background:#fdecea;">vague ✗</span> → <span class="sticky" style="background:#e8f5e9;">precise ✓</span></li>
+        </ul>
+      </div>
+
+      <div class="miro-frame">
+        <h3><span class="dot" style="background:#A8D8EA"></span> Section 3 — Paraphrasing workspace</h3>
+        <ul>
+          <li>Extract the 3 clause fragments onto separate sticky notes (the blue "extract" boxes from the exercise pack).</li>
+          <li>Under each, create two columns: <span class="sticky" style="background:#cce5ff;">For a colleague</span> <span class="sticky" style="background:#d4edda;">For a client</span></li>
+          <li>As Adrian paraphrases aloud, type his versions here live — a visible record he can photograph.</li>
+          <li>Add a third row after each: <span class="sticky" style="background:#fff3cd;">What was lost / improved</span></li>
+        </ul>
+      </div>
+
+      <div class="miro-frame">
+        <h3><span class="dot" style="background:#FFDAC1"></span> Section 4 — Correction board</h3>
+        <ul>
+          <li><span class="sticky" style="background:#fdecea;">What was said</span> <span class="sticky" style="background:#e8f5e9;">More precise version</span> <span class="sticky" style="background:#e0e7ff;">Why</span></li>
+          <li>Fill at minute 55 — max 2 entries. Focus on precision (vague → precise) and hedging (overclaiming → hedged).</li>
+          <li>One example should be a hedging fix; one should be a vocabulary precision fix.</li>
+        </ul>
+      </div>
+
+      <div class="miro-frame" style="border-left:3px solid var(--accent);">
+        <h3 style="color:var(--accent);">Tips for Lesson 4</h3>
+        <ul>
+          <li>The clause is long — don't expect Adrian to read every word carefully live. He should have it in advance if possible.</li>
+          <li>During the paraphrasing task, stay off Miro and listen. Type versions up during debrief.</li>
+          <li>Update the Goals board from Lesson 1: one lesson left — are the goals on track?</li>
+          <li>Start thinking about Lesson 5: what recurring errors need one final focused round of attention?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ─── TABS ───────────────────────────────────────────────────────
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// ─── GLOSS ──────────────────────────────────────────────────────
+const glosses = {
+  'notwithstanding': '<strong>Notwithstanding</strong> = "despite" or "regardless of". It means this clause applies even if other parts of the agreement say something different. Plain English: "Even though other clauses exist, this one takes priority."',
+  'neither-liable': '<strong>Neither party shall be liable</strong> = neither side can be held legally responsible. "Shall" here is a legal imperative — stronger than "will". This excludes both parties symmetrically.',
+  'indirect': '<strong>Indirect / consequential loss</strong> = losses that don\'t flow immediately from the breach but are a downstream effect. Examples: lost profits, lost business opportunities, reputational harm. <em>Direct</em> loss = the immediate cost of fixing the problem.',
+  'tort': '<strong>Tort</strong> = a civil wrong (like negligence) as opposed to a breach of contract. By listing "any other legal theory", the clause closes all routes for a claim, not just contract law.',
+  'advised': '<strong>"Even if advised of the possibility"</strong> = even if the party causing harm was warned in advance that this type of damage could occur. This is a key phrase — it removes the "they knew it could happen" argument.',
+  'aggregate': '<strong>Aggregate liability</strong> = the total combined amount either party could ever owe. "Aggregate" means all claims added together, not per incident.',
+  'preceding': '<strong>"Twelve months immediately preceding"</strong> = the 12 months before the event that triggered the claim. It\'s a rolling window — not the contract year. Plain English: "Whatever the client paid us in the year before this happened."',
+};
+
+function gloss(key) {
+  const box = document.getElementById('gloss-box');
+  document.querySelectorAll('.highlight').forEach(h => h.classList.remove('active'));
+  event.target.classList.add('active');
+  box.innerHTML = glosses[key] || '';
+  box.classList.add('show');
+}
+
+// ─── CLAUSE QUESTIONS ────────────────────────────────────────────
+const clauseQs = [
+  { q: "1. What does this clause do overall? Who does it protect and how?", placeholder: "In your own words...", sample: "The clause limits both parties' financial exposure if something goes wrong. In practice it mainly protects the service provider — it excludes large indirect claims and caps any direct liability at what the client paid in the past year." },
+  { q: "2. Can you explain 'consequential loss' with an example from your own work?", placeholder: "Define it, then give a real-world example...", sample: "Consequential loss is damage that doesn't follow directly from the breach itself but flows from it — for example, if we missed a filing deadline and the client lost a contract as a result, that lost contract value would be consequential." },
+  { q: "3. How would you explain the 12-month fee cap to a client in one sentence?", placeholder: "Plain English — no legal jargon...", sample: "The most you could ever recover from us is whatever you paid us in fees during the twelve months before the problem occurred." },
+  { q: "4. Is this clause fair? Use at least one hedging expression in your answer.", placeholder: "Evaluate it — use 'it could be argued that...' or similar...", sample: "It could be argued that the clause favours the service provider disproportionately. That said, limitation of liability clauses are standard in commercial contracts and both parties had the opportunity to negotiate the terms." },
+];
+
+function buildClauseQs() {
+  const cont = document.getElementById('clause-questions');
+  cont.innerHTML = clauseQs.map((item, i) => `
+    <div class="ec-item" style="${i === clauseQs.length-1 ? 'border-bottom:none;padding-bottom:0;' : ''}">
+      <div class="qnum">${item.q}</div>
+      <textarea class="up-input" placeholder="${item.placeholder}" style="margin-top:6px;"></textarea>
+      <div class="reveal-box" id="cq${i}"><strong>Sample answer:</strong> ${item.sample}</div>
+    </div>
+  `).join('');
+}
+
+// ─── HEDGING GAP FILL ────────────────────────────────────────────
+function norm(s) { return s.toLowerCase().replace(/[^\w\s']/g,'').replace(/\s+/g,' ').trim(); }
+
+function checkGap(input) {
+  const val = norm(input.value), ans = norm(input.dataset.answer);
+  if (!val) { input.classList.remove('ok','bad'); return; }
+  if (val === ans) { input.classList.add('ok'); input.classList.remove('bad'); }
+  else if (ans.startsWith(val) && val.length < ans.length) { input.classList.remove('ok','bad'); }
+  else { input.classList.add('bad'); input.classList.remove('ok'); }
+}
+
+function checkAllGaps() {
+  let correct = 0, answered = 0;
+  for (let i = 1; i <= 8; i++) {
+    const inp = document.getElementById('hg' + i);
+    if (!inp || !inp.value.trim()) continue;
+    answered++;
+    if (norm(inp.value) === norm(inp.dataset.answer)) { inp.classList.add('ok'); inp.classList.remove('bad'); correct++; }
+    else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+  }
+  if (answered > 0) {
+    const bar = document.getElementById('hg-score');
+    bar.innerHTML = `<span>${correct}</span> / ${answered} correct`;
+    bar.style.display = 'block';
+  }
+}
+
+function revealGaps() {
+  for (let i = 1; i <= 8; i++) {
+    const inp = document.getElementById('hg' + i);
+    if (inp) { inp.value = inp.dataset.answer; inp.classList.add('ok'); inp.classList.remove('bad'); }
+  }
+}
+
+// ─── CERTAINTY CALIBRATION ───────────────────────────────────────
+const certItems = [
+  { text: '"It is clear that the clause excludes consequential losses."', correct: 'high' },
+  { text: '"It would appear that the cap was designed to protect the service provider."', correct: 'probable' },
+  { text: '"It is possible that a court would interpret this clause narrowly."', correct: 'possible' },
+  { text: '"It is not entirely clear whether reputational damage is covered."', correct: 'uncertain' },
+  { text: '"It has been argued that such clauses are unenforceable in consumer contracts."', correct: 'distancing' },
+  { text: '"This suggests that both parties accepted the risk allocation."', correct: 'probable' },
+  { text: '"One could argue that the twelve-month cap is disproportionately low."', correct: 'possible' },
+];
+const certLabels = ['high','probable','possible','uncertain','distancing'];
+const certDisplay = { high:'High', probable:'Probable', possible:'Possible', uncertain:'Uncertain', distancing:'Distancing' };
+
+function buildCert() {
+  const cont = document.getElementById('cert-list');
+  cont.innerHTML = certItems.map((item, i) => `
+    <div class="hedge-row">
+      <div class="hedge-sent">${item.text}</div>
+      <div class="cert-options" id="cert-opts-${i}">
+        ${certLabels.map(l => `<button class="cert-btn" data-val="${l}" data-correct="${item.correct}" onclick="selectCert(this, ${i})">${certDisplay[l]}</button>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectCert(btn, i) {
+  document.querySelectorAll(`#cert-opts-${i} .cert-btn`).forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+function checkCert() {
+  let correct = 0, answered = 0;
+  certItems.forEach((item, i) => {
+    const sel = document.querySelector(`#cert-opts-${i} .cert-btn.sel`);
+    if (!sel) return;
+    answered++;
+    if (sel.dataset.val === item.correct) {
+      sel.style.background = 'var(--green)'; sel.style.borderColor = 'var(--green)'; correct++;
+    } else {
+      sel.style.background = 'var(--red)'; sel.style.borderColor = 'var(--red)';
+      const correctBtn = document.querySelector(`#cert-opts-${i} [data-val="${item.correct}"]`);
+      if (correctBtn) { correctBtn.style.outline = '2px solid var(--green)'; }
+    }
+  });
+  if (answered > 0) {
+    const bar = document.getElementById('cert-score');
+    bar.innerHTML = `<span>${correct}</span> / ${answered} correct`;
+    bar.style.display = 'block';
+  }
+}
+
+// ─── HEDGE USE-IT ─────────────────────────────────────────────────
+const hedgeUseItems = [
+  { starter: 'It is clear that…', prompt: 'Make a definitive statement about the clause.', sample: 'It is clear that the clause favours the service provider by capping liability at a relatively modest level.' },
+  { starter: 'It would appear that…', prompt: 'Make a probable (but not certain) inference about the clause\'s purpose.', sample: 'It would appear that the clause was drafted to protect the firm from claims that significantly exceed the value of its fees.' },
+  { starter: 'It is not entirely clear whether…', prompt: 'Identify something genuinely ambiguous in the clause.', sample: 'It is not entirely clear whether pre-contractual misrepresentation would be covered by the phrase "arising out of or in connection with this Agreement."' },
+  { starter: 'One could argue that…', prompt: 'Present a possible (but contestable) interpretation.', sample: 'One could argue that the twelve-month fee cap is unreasonably restrictive for a long-term contract where annual fees are relatively low.' },
+  { starter: 'This raises the question of…', prompt: 'Identify an issue the clause leaves open.', sample: 'This raises the question of how "consequential loss" would be defined if the parties disagreed — the clause provides no definition.' },
+];
+
+function buildHedgeUse() {
+  const cont = document.getElementById('hedge-use');
+  cont.innerHTML = hedgeUseItems.map((item, i) => `
+    <div class="ec-item" style="${i === hedgeUseItems.length-1 ? 'border-bottom:none;padding-bottom:0;' : ''}">
+      <div class="qnum">${item.starter}</div>
+      <div style="font-size:0.81rem; color:var(--muted); margin-bottom:5px; font-style:italic;">${item.prompt}</div>
+      <textarea class="up-input" placeholder="Complete the sentence..."></textarea>
+      <div class="reveal-box" id="hu${i}"><strong>Sample:</strong> ${item.sample}</div>
+    </div>
+  `).join('');
+}
+
+function showHedgeExamples() {
+  hedgeUseItems.forEach((_, i) => {
+    const el = document.getElementById('hu' + i);
+    if (el) el.classList.add('show');
+  });
+}
+
+// ─── VOCABULARY UPGRADE ─────────────────────────────────────────
+const upgradeItems = [
+  { sent: 'The delay <u class="vague" title="try: gave rise to / resulted in">caused</u> a <u class="vague" title="try: significant / substantial / considerable">big</u> problem for the client.', sample: '"The delay <strong>gave rise to</strong> a <strong>significant</strong> problem for the client." — \'gave rise to\' is the clause\'s own language; \'significant\' is more precise than \'big\'.' },
+  { sent: 'The contract <u class="vague" title="try: stipulates / specifies / provides">says</u> that the fee cap <u class="vague" title="try: is subject to / applies to">is about</u> the preceding twelve months.', sample: '"The contract <strong>stipulates</strong> that the fee cap <strong>applies to</strong> the preceding twelve months." — \'stipulates\' for what a contract formally sets out; \'applies to\' is precise.' },
+  { sent: 'We are <u class="vague" title="try: uncertain / unclear on / unable to determine">not sure</u> if this loss is <u class="vague" title="try: covered by / within the scope of / contemplated by">in</u> the clause.', sample: '"We are <strong>uncertain whether</strong> this loss <strong>falls within the scope of</strong> the clause." — \'uncertain whether\' hedges appropriately; \'falls within the scope of\' is a legal standard phrase.' },
+  { sent: 'The <u class="vague" title="try: claimant / opposing party">other side</u> will <u class="vague" title="try: contend / assert / submit">say</u> that our interpretation is wrong.', sample: '"The <strong>opposing party</strong> will <strong>contend</strong> that our interpretation is wrong." — \'contend\' is the standard legal verb for making a legal argument.' },
+  { sent: 'This clause <u class="vague" title="try: pertains to / concerns / relates to">is about</u> what <u class="vague" title="try: occurs / arises / materialises">happens</u> when a party breaches the agreement.', sample: '"This clause <strong>pertains to</strong> what <strong>arises</strong> when a party breaches the agreement." — both are more formal and precise; \'arises\' echoes the clause\'s own language.' },
+];
+
+function buildUpgrades() {
+  const cont = document.getElementById('upgrade-list');
+  cont.innerHTML = upgradeItems.map((item, i) => `
+    <div class="ec-item" style="${i === upgradeItems.length-1 ? 'border-bottom:none;padding-bottom:0;' : ''}">
+      <div class="qnum">Sentence ${i+1}</div>
+      <div class="up-sent">${item.sent}</div>
+      <textarea class="up-input" placeholder="Your improved version..."></textarea>
+      <div class="reveal-box" id="up${i}"><strong>Suggested rewrite:</strong> ${item.sample}</div>
+    </div>
+  `).join('');
+}
+
+function showUpgrades() {
+  upgradeItems.forEach((_, i) => {
+    const el = document.getElementById('up' + i);
+    if (el) el.classList.add('show');
+  });
+}
+
+// ─── PRECISION GAP FILL ──────────────────────────────────────────
+const precGapItems = [
+  { before: 'The clause', opts: ['says', 'provides'], answer: 'provides', after: 'that neither party shall be liable for consequential loss.' },
+  { before: 'The delay', opts: ['caused', 'gave rise to'], answer: 'gave rise to', after: 'a substantial claim from the client.' },
+  { before: 'It is', opts: ['unclear', 'not known'], answer: 'unclear', after: 'whether reputational damage falls within this definition.' },
+  { before: 'The limitation', opts: ['is about', 'pertains to'], answer: 'pertains to', after: 'all claims arising under the agreement.' },
+  { before: 'A court might find the clause', opts: ['unenforceable', 'not working'], answer: 'unenforceable', after: 'in a consumer context.' },
+  { before: 'The risk of loss must first', opts: ['happen', 'materialise'], answer: 'materialise', after: 'before the cap applies.' },
+];
+
+function buildPrecGaps() {
+  const cont = document.getElementById('prec-gap-list');
+  cont.innerHTML = precGapItems.map((item, i) => `
+    <div class="ec-item" style="${i === precGapItems.length-1 ? 'border-bottom:none;padding-bottom:0;' : ''}">
+      <div class="qnum">Sentence ${i+1}</div>
+      <div class="gap-sent" style="flex-wrap:wrap;">
+        <span>${item.before} </span>
+        ${item.opts.map(opt => `<label style="display:inline-flex;align-items:center;gap:4px;margin:0 6px;cursor:pointer;font-size:0.92rem;"><input type="radio" name="prec${i}" value="${opt}" style="accent-color:var(--accent);"> ${opt}</label>`).join(' / ')}
+        <span> ${item.after}</span>
+      </div>
+      <div class="reveal-box" id="pg${i}"></div>
+    </div>
+  `).join('');
+}
+
+function checkPrecGaps() {
+  let correct = 0, answered = 0;
+  precGapItems.forEach((item, i) => {
+    const sel = document.querySelector(`input[name="prec${i}"]:checked`);
+    if (!sel) return;
+    answered++;
+    const fb = document.getElementById('pg' + i);
+    if (sel.value === item.answer) {
+      fb.innerHTML = `✓ <strong>${item.answer}</strong> — correct and more precise.`;
+      fb.classList.add('show'); correct++;
+    } else {
+      fb.innerHTML = `✗ The more precise choice is <strong>${item.answer}</strong>.`;
+      fb.style.background = 'var(--red-bg)'; fb.style.color = 'var(--red)';
+      fb.classList.add('show');
+    }
+  });
+  if (answered > 0) {
+    const bar = document.getElementById('prec-score');
+    bar.innerHTML = `<span>${correct}</span> / ${answered} correct`;
+    bar.style.display = 'block';
+  }
+}
+
+// ─── PARAPHRASING ────────────────────────────────────────────────
+const paraItems = [
+  {
+    extract: '"neither party shall be liable to the other for any indirect, incidental, special, or consequential loss or damage"',
+    colleague: 'The clause excludes liability for any losses that aren\'t a direct result of the breach — so things like lost profits, reputational damage, or knock-on business losses.',
+    client: 'Basically, if something goes wrong on our side, we\'re not responsible for any knock-on effects — only the direct cost of fixing the immediate problem.',
+  },
+  {
+    extract: '"whether based on breach of contract, tort (including negligence), or any other legal theory, even if such party has been advised of the possibility of such damages"',
+    colleague: 'This limitation applies regardless of the legal basis for the claim — contract, negligence, whatever — and even if the party causing the damage knew in advance that this type of loss was possible.',
+    client: 'It doesn\'t matter how you try to claim against us — this cap applies every time. Even if we knew something could go wrong and it did, you still can\'t claim beyond this limit.',
+  },
+  {
+    extract: '"The aggregate liability of either party under this Agreement shall not exceed the total fees paid or payable by the Client in the twelve (12) months immediately preceding the event giving rise to such liability"',
+    colleague: 'The clause caps total liability at whatever fees the client paid in the year before the claim arose — it\'s a rolling 12-month cap, not a fixed annual one.',
+    client: 'The maximum we could ever owe you is equal to what you\'ve paid us in the last year. So if you paid €50,000 in fees, that\'s our ceiling — no matter what happens.',
+  },
+];
+
+function buildParaphrase() {
+  const cont = document.getElementById('paraphrase-list');
+  cont.innerHTML = paraItems.map((item, i) => `
+    <div style="margin-bottom: 28px; padding-bottom: 24px; ${i < paraItems.length-1 ? 'border-bottom: 1px solid var(--border);' : ''}">
+      <div class="qnum">Extract ${i+1}</div>
+      <div class="extract-box">${item.extract}</div>
+      <div class="paraphrase-row">
+        <div class="paraphrase-label">For a colleague (formal, no jargon)</div>
+        <textarea class="up-input" placeholder="Speak first, then write..."></textarea>
+      </div>
+      <div class="paraphrase-row" style="margin-bottom:0;">
+        <div class="paraphrase-label">For a client (plain English)</div>
+        <textarea class="up-input" placeholder="Speak first, then write..."></textarea>
+      </div>
+      <div class="reveal-box" id="para${i}">
+        <strong>Colleague version:</strong> ${item.colleague}<br><br>
+        <strong>Client version:</strong> ${item.client}
+      </div>
+    </div>
+  `).join('');
+}
+
+function showParaSamples() {
+  paraItems.forEach((_, i) => {
+    const el = document.getElementById('para' + i);
+    if (el) el.classList.add('show');
+  });
+}
+
+// ─── ERROR CORRECTION ────────────────────────────────────────────
+const ecItems = [
+  { num: 1, desc: 'Hedging — wrong modal structure', sent: 'It <span class="err">could argued</span> that the clause gives insufficient protection to the client.', answers: ['it could be argued that the clause gives insufficient protection to the client'], key: '<strong>It could <em>be</em> argued</strong> — passive modal requires \'be\'.' },
+  { num: 2, desc: 'Precision — vague verb', sent: 'The clause <span class="err">says</span> that liability is capped at twelve months\' fees.', answers: ['the clause provides that liability is capped at twelve months fees', 'the clause stipulates that liability is capped at twelve months fees', 'the clause states that liability is capped at twelve months fees'], key: '<strong>provides / stipulates / states</strong> — \'says\' is too informal and imprecise for legal analysis.' },
+  { num: 3, desc: 'Concession structure — double conjunction', sent: '<span class="err">Although</span> the clause limits liability, <span class="err">but</span> it is still fair to both parties.', answers: ['although the clause limits liability, it is still fair to both parties', 'the clause limits liability, but it is still fair to both parties', 'while the clause limits liability, it is still fair to both parties'], key: 'Cannot use <strong>although</strong> and <strong>but</strong> together. Drop one: "Although the clause limits liability, it is still fair to both parties."' },
+  { num: 4, desc: 'Preposition — arise from vs arise of', sent: 'The claim <span class="err">arises of</span> the delay in delivery.', answers: ['the claim arises from the delay in delivery', 'the claim arises out of the delay in delivery'], key: '<strong>arises from</strong> or <strong>arises out of</strong> — not "arises of".' },
+  { num: 5, desc: 'Register — false formal expression', sent: 'On balance, I <span class="err">make the conclusion</span> that the clause is enforceable.', answers: ['on balance, i conclude that the clause is enforceable', 'on balance, i would conclude that the clause is enforceable', 'on balance, the conclusion is that the clause is enforceable'], key: '<strong>I conclude / I would conclude</strong> — \'make the conclusion\' is not a standard English collocation.' },
+  { num: 6, desc: 'Hedging — wrong word order', sent: 'It <span class="err">appears it would</span> that the clause was not negotiated in detail.', answers: ['it would appear that the clause was not negotiated in detail'], key: '<strong>It would appear that</strong> — fixed phrase, the modal comes before \'appear\'.' },
+  { num: 7, desc: 'Precision — wrong collocation', sent: 'The court will <span class="err">do</span> a narrow interpretation of this clause.', answers: ['the court will apply a narrow interpretation of this clause', 'the court will adopt a narrow interpretation of this clause', 'the court will take a narrow interpretation of this clause'], key: '<strong>apply / adopt / take</strong> a narrow interpretation — never \'do\' an interpretation.' },
+  { num: 8, desc: 'Precision — false cognate (Polish influence)', sent: 'Before signing, the client should <span class="err">control</span> every clause carefully.', answers: ['before signing, the client should review every clause carefully', 'before signing, the client should check every clause carefully', 'before signing, the client should scrutinise every clause carefully'], key: '<strong>review / check / scrutinise</strong> — \'control\' (kontrolować) does not mean \'check\' in this English context.' },
+];
+
+function buildEC() {
+  const cont = document.getElementById('ec-list');
+  cont.innerHTML = ecItems.map((item, i) => `
+    <div class="ec-item" style="${i === ecItems.length-1 ? 'border-bottom:none;padding-bottom:0;' : ''}">
+      <div class="qnum">Sentence ${item.num} — ${item.desc}</div>
+      <div class="ec-sent">${item.sent}</div>
+      <input class="ec-input" data-answers="${item.answers.join('|')}" placeholder="Write the corrected sentence..." oninput="clearEC(this)">
+      <div class="ec-fb" id="ecfb${item.num}"></div>
+    </div>
+  `).join('');
+
+  const revealEl = document.getElementById('ec-reveal');
+  revealEl.innerHTML = '<strong>Answer key:</strong><br>' + ecItems.map(item => `${item.num}. ${item.key}`).join('<br>');
+}
+
+function clearEC(inp) {
+  inp.classList.remove('ok','bad');
+  const fb = inp.nextElementSibling;
+  if (fb) { fb.classList.remove('show','ok','bad'); }
+}
+
+function checkAllEC() {
+  const inputs = document.querySelectorAll('#ec-list .ec-input');
+  let correct = 0, answered = 0;
+  inputs.forEach((inp, i) => {
+    const val = norm(inp.value);
+    if (!val) return;
+    answered++;
+    const answers = inp.dataset.answers.split('|').map(norm);
+    const fb = document.getElementById('ecfb' + (i+1));
+    const match = answers.some(a => val === a || (val.length > 12 && a.includes(val)) || (val.length > 12 && val.includes(a)));
+    if (match) {
+      inp.classList.add('ok'); inp.classList.remove('bad');
+      fb.textContent = '✓ Correct!'; fb.className = 'ec-fb show ok'; correct++;
+    } else {
+      inp.classList.add('bad'); inp.classList.remove('ok');
+      fb.textContent = '✗ Not quite — try again or click "Show answers".'; fb.className = 'ec-fb show bad';
+    }
+  });
+  if (answered > 0) {
+    const bar = document.getElementById('ec-score');
+    bar.innerHTML = `<span>${correct}</span> / ${answered} correct`;
+    bar.style.display = 'block';
+  }
+}
+
+function revealEC() { document.getElementById('ec-reveal').classList.add('show'); }
+
+// ─── TOGGLES ────────────────────────────────────────────────────
+function toggleModel() {
+  const el = document.getElementById('model-hw');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  event.target.textContent = el.style.display === 'none' ? 'Show model answer' : 'Hide model answer';
+}
+
+// ─── INIT ────────────────────────────────────────────────────────
+buildClauseQs();
+buildCert();
+buildHedgeUse();
+buildUpgrades();
+buildPrecGaps();
+buildParaphrase();
+buildEC();
+</script>
+</body>
+</html>
